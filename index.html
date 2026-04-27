@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise For Her - Garland & I miss u</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* باش الجملة تبان الفوق */
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 30px; /* كنبعدو شوية على راس الشاشة */
+        }
+
+        /* الجملة "i miss u" النيون */
+        .neon-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #fff,
+                         0 0 20px #fff,
+                         0 0 30px #ff4081, /* لون الهالة - غوز */
+                         0 0 40px #ff4081,
+                         0 0 50px #ff4081;
+            margin-bottom: 20px;
+            text-transform: lowercase; /* كنخلوها حروف صغيرة */
+            letter-spacing: 2px;
+            font-family: 'Dancing Script', cursive; /* فونت بحال خط اليد رومانسية */
+            display: none; /* مخفية فالبداية بحال كلشي */
+            animation: neonGlow 2s ease-in-out infinite alternate;
+        }
+
+        /* فونت رومانسية بحال خط اليد */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        /* أنيميشن لمعان النيون */
+        @keyframes neonGlow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff4081;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ff80ab, 0 0 40px #ff80ab; /* كيولي افتح شوية */
+            }
+        }
+
+        /* زر الفتح */
+        #openBtn {
+            padding: 18px 50px;
+            font-size: 24px;
+            background: linear-gradient(45deg, #ff4081, #ff80ab);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(255, 64, 129, 0.6);
+            transition: 0.3s;
+            margin-top: 150px; /* باش ميبقاش ملاصق مع النيون فاش يبان */
+        }
+        #openBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 64, 129, 0.8);
+        }
+
+        /* حاوية الصورة والورد */
+        .main-content {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* المربع الأبيض اللي فيه صورتها */
+        .image-frame {
+            width: 250px;
+            height: 320px;
+            border: 4px solid white;
+            border-radius: 15px;
+            overflow: hidden;
+            z-index: 50; 
+            background: #111;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8), 
+                        0 0 30px rgba(255,255,255,0.2),
+                        inset 0 0 15px rgba(0,0,0,0.5); 
+            margin-bottom: 20px;
+            position: relative; 
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* حاوية الإكليل */
+        .garland-container {
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            width: 300px;
+            height: 370px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            opacity: 0;
+            transition: opacity 1.5s ease-out 1s;
+            z-index: 60;
+        }
+
+        .small-flower {
+            position: relative;
+            width: 25px;
+            height: 25px;
+            transform: scale(0);
+            transition: transform 0.5s ease-out;
+        }
+        .small-flower .petal {
+            position: absolute;
+            width: 10px; height: 15px;
+            background: #ff1a75;
+            border-radius: 5px;
+            transform-origin: bottom center;
+        }
+        .small-flower .flower-center {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .is-open .small-flower { transform: scale(1); }
+        .garland-container div:nth-child(1) { grid-column: 2; grid-row: 1; transform: rotate(10deg); }
+        .garland-container div:nth-child(2) { grid-column: 3; grid-row: 1; transform: rotate(-10deg); }
+        .garland-container div:nth-child(3) { grid-column: 1; grid-row: 2; transform: rotate(-30deg); }
+        .garland-container div:nth-child(4) { grid-column: 4; grid-row: 2; transform: rotate(30deg); }
+        .garland-container div:nth-child(5) { grid-column: 1; grid-row: 3; transform: rotate(-20deg); }
+        .garland-container div:nth-child(6) { grid-column: 4; grid-row: 3; transform: rotate(20deg); }
+        .garland-container div:nth-child(7) { grid-column: 2; grid-row: 4; transform: rotate(-10deg); }
+        .garland-container div:nth-child(8) { grid-column: 3; grid-row: 4; transform: rotate(10deg); }
+
+        /* حاوية الوردة الكبيرة لتحت */
+        .flower-container {
+            position: absolute;
+            bottom: -600px; 
+            transition: bottom 2.5s cubic-bezier(0.19, 1, 0.22, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .stem {
+            width: 12px; 
+            height: 250px;
+            background: linear-gradient(to top, #1b5e20, #4caf50);
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .stem-leaf {
+            position: absolute;
+            width: 30px;
+            height: 50px;
+            background: #4caf50;
+            border-radius: 50% 50% 0 50%;
+            opacity: 0;
+            transition: 1s ease-in-out 2.5s;
+        }
+        .leaf-left { left: -25px; top: 80px; transform: rotate(-30deg) scale(0); }
+        .leaf-right { right: -25px; top: 130px; transform: rotate(30deg) scale(0) scaleX(-1); }
+
+        .roots-container {
+            position: absolute;
+            bottom: -15px;
+            display: flex; gap: 5px;
+        }
+        .root {
+            width: 4px; height: 30px; background: #3e2723; border-radius: 2px; transform-origin: top center;
+        }
+        .root:nth-child(1) { transform: rotate(-20deg); }
+        .root:nth-child(2) { transform: rotate(0deg); height: 35px; }
+        .root:nth-child(3) { transform: rotate(20deg); }
+
+        .flower-head {
+            position: relative;
+            width: 80px; height: 80px; margin-bottom: -10px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .big-petal {
+            position: absolute;
+            width: 50px; height: 80px; background: #ff1a75; border-radius: 50% 50% 15% 15%;
+            transform-origin: bottom center; opacity: 0;
+            transition: transform 1.5s ease-out 2.5s, opacity 1s 2.5s;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2); z-index: 5;
+        }
+
+        .flower-center {
+            position: absolute;
+            width: 30px; height: 30px; background: #ffd700; border-radius: 50%;
+            z-index: 10; box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            opacity: 0; transition: opacity 1s 2.5s;
+        }
+
+        /* أنيميشن فاش نبركو */
+        .is-open .neon-text {
+            display: block; /* كنبينو النيون */
+            animation: fadeIn 1.5s ease-in forwards, neonGlow 2s ease-in-out infinite alternate;
+        }
+
+        .is-open .flower-container { bottom: -50px; }
+        .is-open .garland-container { opacity: 1; }
+        .is-open .big-petal { opacity: 0.9; }
+        .is-open .flower-center { opacity: 1; }
+        .is-open .stem-leaf { opacity: 1; }
+        .is-open .leaf-left { transform: rotate(-30deg) scale(1); }
+        .is-open .leaf-right { transform: rotate(30deg) scale(1) scaleX(-1); }
+
+        /* تفتيح أوراق الوردة الكبيرة */
+        .is-open .big-petal:nth-child(1) { transform: rotate(0deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(2) { transform: rotate(45deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(3) { transform: rotate(90deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(4) { transform: rotate(135deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(5) { transform: rotate(180deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(6) { transform: rotate(225deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(7) { transform: rotate(270deg) translateY(-5px); }
+        .is-open .big-petal:nth-child(8) { transform: rotate(315deg) translateY(-5px); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body id="pageBody">
+
+    <div class="neon-text">i miss u</div>
+
+    <button id="openBtn" onclick="startSurprise()">OPEN</button>
+
+    <div class="main-content" id="mainSection" style="display: none;">
+        <div class="image-frame">
+            <img src="pic.jpeg" alt="Her Photo">
+            
+            <div class="garland-container">
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+                <div class="small-flower"><div class="petal" style="transform: rotate(0deg)"></div><div class="petal" style="transform: rotate(60deg)"></div><div class="petal" style="transform: rotate(120deg)"></div><div class="petal" style="transform: rotate(180deg)"></div><div class="petal" style="transform: rotate(240deg)"></div><div class="petal" style="transform: rotate(300deg)"></div><div class="flower-center"></div></div>
+            </div>
+        </div>
+
+        <div class="flower-container">
+            <div class="flower-head">
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="big-petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="stem-leaf leaf-left"></div>
+                <div class="stem-leaf leaf-right"></div>
+                
+                <div class="roots-container">
+                    <div class="root"></div>
+                    <div class="root"></div>
+                    <div class="root"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('openBtn').style.display = 'none';
+            document.getElementById('mainSection').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('pageBody').classList.add('is-open');
+            }, 100);
+        }
+    </script>
+</body>
+</html>
